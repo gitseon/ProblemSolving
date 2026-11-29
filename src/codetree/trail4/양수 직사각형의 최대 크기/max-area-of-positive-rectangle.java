@@ -21,37 +21,34 @@ public class Main {
             }
         }
 
-        // 모든 값이 양수인 최대 크기의 직사각형 찾기
-        // 행을 음수 만날 때까지 늘리고 음수 만나면 너비만큼 아래로 내려가 너비만큼 탐색
-        // 크기를 기록해서 그 곱을 최댓값으로 갱신
-        // 완전 탐색 베이스에 해당 칸 시작이 음수면 패스
-        // n, m 크기가 20까지라 제한시간 1초안에 완전탐색 가능
-
-        // int row = 0; // 행 길이
-        // int col = 0; // 열 길이
+        // N과 M이 각각 20 이하이므로 모든 왼쪽 위 좌표와 너비를 시도할 수 있다.
+        // 양수 직사각형이 없으면 초기값 -1을 출력한다.
         int size = 0;
         int answer = -1; // 양수 직사각형의 최대 크기
         for (int i = 0; i < N; i++) {
             for (int j = 0; j < M; j++) {
+                // 왼쪽 위 칸이 0 이하라면 이 칸에서 시작하는 후보는 모두 실패한다.
                 if (grid[i][j] <= 0) continue;
                 size = rect(i, j);
                 if (answer < size) answer = size;
             }
-        } // for i end
+        }
 
-        System.out.print(answer);
+        StringBuilder sb = new StringBuilder();
+        sb.append(answer).append('\n');
+        System.out.print(sb);
     }
 
-    // 주어진 좌표로부터 조건을 만족하는 직사각형 크기 반환
+    // (x, y)를 왼쪽 위로 고정한 양수 직사각형의 최대 넓이
     static int rect(int x, int y) {
-        int row = 0;
-        int col = 0;
+        int row = 0; // 첫 행에서 오른쪽으로 확보한 너비
+        int col = 0; // 현재 너비 전체가 양수인 연속 행의 개수
         int size = 1;
-        // 최대 row에서 col 각각 계산하여 size 최대로 반환
+        // 오른쪽 끝 j를 한 칸씩 이동하며 각 너비의 최대 높이를 구한다.
         for (int j = y; j < M; j++) {
             if (grid[x][j] > 0) {
                 row++;
-                col = 0;
+                col = 0; // 너비가 바뀌면 유효한 높이를 다시 센다.
                 boolean flag = true;
                 for (int i = x; i < N; i++) {
                     for (int k = y; k <= j; k++) {
@@ -60,16 +57,19 @@ public class Main {
                             break;
                         }
                     }
+                    // 실패한 행은 세지 않는다. 더 내려가도 이 행을 포함하게 된다.
                     if (!flag) break;
                     col++;
                 }
             } else {
-               break;
+                // 뒤의 너비 후보도 첫 행의 이 칸을 포함하므로 탐색을 끝낸다.
+                break;
             }
+            // 이 너비에서 아래로 갈 수 있는 최대 높이로 넓이를 갱신한다.
             int temp = row * col;
             if (size < temp) size = temp;
         }
-        
+
         return size;
     }
 }
