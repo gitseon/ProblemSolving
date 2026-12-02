@@ -34,9 +34,7 @@ public class Main {
             }
         }
 
-        StringBuilder sb = new StringBuilder();
-        sb.append(answer).append('\n');
-        System.out.print(sb);
+        System.out.print(answer);
     }
 
     // (x, y)를 왼쪽 위로 고정한 양수 직사각형의 최대 넓이
